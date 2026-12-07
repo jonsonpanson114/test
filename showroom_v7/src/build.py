@@ -52,9 +52,9 @@ S.append(slide(1,f'''
 <div class="scrim-b" style="height:470px"></div>
 <div class="abs" style="left:841px;top:0;width:2px;height:1191px;background:rgba(255,255,255,.7)"></div>
 <div class="tag" style="left:56px"><b style="background:{RED}"></b>OSAKA<span>大阪　19F KOMATSU Lounge</span></div>
-<div class="tag" style="left:898px"><b style="background:#8fa5ff"></b>NAGOYA<span>名古屋　KOMAZOO 小上がり</span></div>
-<div class="h" style="left:56px;top:130px;font-size:104px;line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.45)">大阪は、<br><em style="color:#ff5a62">使い倒す。</em></div>
-<div class="h" style="left:898px;top:130px;font-size:104px;line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.45)">名古屋は、<br><em style="color:#9fb2ff">動き出す。</em></div>
+<div class="tag" style="left:898px"><b style="background:#5b7bff"></b>NAGOYA<span>名古屋　KOMAZOO 小上がり</span></div>
+<div class="h" style="left:56px;top:130px;font-size:104px;line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.45)">大阪は、<br><em style="color:#fff;text-decoration:underline;text-decoration-color:#e0353b;text-decoration-thickness:8px;text-underline-offset:10px">使い倒す。</em></div>
+<div class="h" style="left:898px;top:130px;font-size:104px;line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.45)">名古屋は、<br><em style="color:#fff;text-decoration:underline;text-decoration-color:#5b7bff;text-decoration-thickness:8px;text-underline-offset:10px">動き出す。</em></div>
 <div class="abs" style="left:56px;bottom:150px;width:1570px;text-shadow:0 1px 8px rgba(0,0,0,.7)">
  <div style="font:700 26px 'NJP';letter-spacing:.06em;margin-bottom:14px">小松ウオール　大阪・名古屋ショールームのご案内</div>
  <div style="font:500 26px/1.7 'NJP'">並べた展示ではなく、社員が働くオフィスで、<br>使われている間仕切と、作り分けた居場所を見に来てください。</div></div>
@@ -88,12 +88,12 @@ S.append(slide(3,f'''
 <div class="abs" style="left:56px;top:68px;color:#111;font:900 50px/1.2 'NJP'">同じ小松ウオールでも、<span style="color:{RED}">見せ方</span>がちがう。</div>
 <div class="abs" style="left:56px;top:180px;width:790px;height:520px;overflow:hidden"><img src="img/i-006.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%">
  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)"></div>
- <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #ff5a62;padding-bottom:3px">大阪ショールーム</span>　本町 18F・19F</div>
+ <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #d7262e;padding-bottom:3px">大阪ショールーム</span>　本町 18F・19F</div>
  <div class="h" style="left:30px;top:74px;font:900 78px/1.0 'OUT';text-shadow:0 2px 12px rgba(0,0,0,.5)">SHOW ROOM?<br>SHOW WORK!</div>
  <div class="abs" style="left:30px;bottom:28px;font:500 20px/1.7 'NJP';text-shadow:0 1px 6px rgba(0,0,0,.8)">製品は、使ってなんぼ。社員が毎日働き、間仕切を使い倒している現場です。</div></div>
 <div class="abs" style="left:838px;top:180px;width:790px;height:520px;overflow:hidden"><img src="img/i-021.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%">
  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)"></div>
- <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #9fb2ff;padding-bottom:3px">名古屋ショールーム</span>　名古屋駅 ミッドランドスクエア 15F</div>
+ <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #5b7bff;padding-bottom:3px">名古屋ショールーム</span>　名古屋駅 ミッドランドスクエア 15F</div>
  <div class="h" style="left:30px;top:74px;font:900 90px/1.0 'OUT';text-shadow:0 2px 12px rgba(0,0,0,.5)">KOMAZOO</div>
  <div class="abs" style="left:30px;bottom:28px;font:500 20px/1.7 'NJP';text-shadow:0 1px 6px rgba(0,0,0,.8)">動物は、動き出すことで始まる。2025年に加わった新エリアで、社員が自分に合う居場所を探して働いています。</div></div>
 <div class="abs" style="left:56px;top:722px;width:760px;color:#111">
@@ -110,9 +110,9 @@ S.append(slide(4,f'''
 <img class="bg" src="img/i-003.jpg"><div class="scrim-t" style="height:200px"></div>
 {tag(RED,'OSAKA SHOWROOM','アーバンネット御堂筋ビル 18F・19F')}
 <div class="abs" style="left:330px;top:150px;width:700px;font:500 24px/1.8 'NJP';white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.7)">立っている間仕切を並べた部屋ではありません。<br>社員がここで毎日働き、間仕切を使い倒しています。<br>使われている姿は、新しい案のヒントになります。</div>
-<div class="abs" style="left:1218px;top:676px;width:420px;transform-origin:0 0;transform:skewY(-.4deg);text-shadow:0 1px 2px rgba(0,0,0,.25)"><div style="font:900 56px/1.02 'OUT';white-space:nowrap;letter-spacing:-.01em">SHOW ROOM?<br>SHOW WORK!</div><div style="font:900 30px/1.3 'NJP';margin-top:12px">製品は、<span style="color:#ffd0d3">使ってなんぼ。</span></div></div>
+<div class="abs" style="left:1218px;top:676px;width:420px;transform-origin:0 0;transform:skewY(-.4deg);text-shadow:0 1px 2px rgba(0,0,0,.25)"><div style="font:900 56px/1.02 'OUT';white-space:nowrap;letter-spacing:-.01em">SHOW ROOM?<br>SHOW WORK!</div><div style="font:900 30px/1.3 'NJP';margin-top:12px">製品は、<span style="color:#fff;text-decoration:underline;text-decoration-color:#e0353b;text-decoration-thickness:3px;text-underline-offset:4px">使ってなんぼ。</span></div></div>
 <div class="abs" style="left:62px;bottom:46px;display:flex;gap:46px;font:700 24px 'NJP';text-shadow:0 1px 6px rgba(0,0,0,.7)">
- <div><div style="font:600 16px 'OUT';color:#ffb3b8;margin-bottom:4px">P5</div>19F 働く現場を見る</div><div><div style="font:600 16px 'OUT';color:#ffb3b8;margin-bottom:4px">P6</div>19F 会議室で聞き比べる</div><div><div style="font:600 16px 'OUT';color:#ffb3b8;margin-bottom:4px">P7</div>18F 触って、動かす</div></div>
+ <div><div style="font:600 16px 'OUT';color:#fff;opacity:.75;margin-bottom:4px">P5</div>19F 働く現場を見る</div><div><div style="font:600 16px 'OUT';color:#fff;opacity:.75;margin-bottom:4px">P6</div>19F 会議室で聞き比べる</div><div><div style="font:600 16px 'OUT';color:#fff;opacity:.75;margin-bottom:4px">P7</div>18F 触って、動かす</div></div>
 <div class="cap">19F 執務エリア OSAKA</div><div class="pg">04</div>
 '''))
 
@@ -133,7 +133,7 @@ S.append(slide(6,f'''
 <div class="scrim-b"></div>
 <div class="scrim-t"></div>
 {tag(RED,'OSAKA 3/4','19F 会議室で聞き比べる')}
-<div class="h" style="left:56px;top:100px;font-size:72px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.55)">ガラスの透け方と、<br><span style="color:#ff9aa0">隣の声</span>を確かめる。</div>
+<div class="h" style="left:56px;top:100px;font-size:72px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.55)">ガラスの透け方と、<br><span style="color:#fff;text-decoration:underline;text-decoration-color:#e0353b;text-decoration-thickness:5px;text-underline-offset:7px">隣の声</span>を確かめる。</div>
 {body(("会議室 Show1〜4","Wガラスとシングルガラスの会議室で、隣の声の聞こえ方を内と外から比べられます。"),("受付の GATE1〜3","ドア3種(フラット・フレームレス・Wガラス)を、並べて開け閉めできます。"),"会議室の壁とドアを、どのガラスにするか",RED)}
 {ins('i-008','19F 会議室 Show3・4','i-009','19F 受付 GATE のドア')}
 <div class="cap">19F 会議室 Show1〜4</div><div class="pg">06</div>
@@ -170,9 +170,9 @@ S.append(slide(8,f'''
 S.append(slide(9,f'''
 <img class="bg" src="img/i-014.jpg">
 <div class="scrim-t"></div><div class="scrim-b"></div>
-{tag('#9fb2ff','NAGOYA 2/4','KOMAZOO 1　居場所を巡る')}
-<div class="h" style="left:56px;top:96px;font-size:76px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)">自分に合う<span style="color:#ff9aa0">居場所</span>を、<br>探して働く。</div>
-{body(("場所ごとの性格を、動物で","会議室はカメ・ゴリラ・ペンギン、ワークスペースはカナリア、小上がりはウォンバット、キッチンはカメレオン。"),("場所ごとに、間仕切が違う","曲面ガラスの会議室、マット塗装の個室、自然素材の小上がり。使い方に合わせた作り分けを巡れます。"),"使い方の違う場所を、どう作り分けるか",'#9fb2ff')}
+{tag('#5b7bff','NAGOYA 2/4','KOMAZOO 1　居場所を巡る')}
+<div class="h" style="left:56px;top:96px;font-size:76px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)">自分に合う<span style="color:#fff;text-decoration:underline;text-decoration-color:#5b7bff;text-decoration-thickness:5px;text-underline-offset:7px">居場所</span>を、<br>探して働く。</div>
+{body(("場所ごとの性格を、動物で","会議室はカメ・ゴリラ・ペンギン、ワークスペースはカナリア、小上がりはウォンバット、キッチンはカメレオン。"),("場所ごとに、間仕切が違う","曲面ガラスの会議室、マット塗装の個室、自然素材の小上がり。使い方に合わせた作り分けを巡れます。"),"使い方の違う場所を、どう作り分けるか",'#5b7bff')}
 {ins('i-015','ワークスペースのサイン(カナリア)','i-016','会議室4 のサイン(ペンギン)')}
 <div class="cap">KOMAZOO 会議室3 曲面ガラス GFRAME・PLS</div><div class="pg">09</div>
 '''))
@@ -181,9 +181,9 @@ S.append(slide(9,f'''
 S.append(slide(10,f'''
 <img class="bg" src="img/i-017.jpg">
 <div class="scrim-t"></div><div class="scrim-b"></div>
-{tag('#9fb2ff','NAGOYA 3/4','KOMAZOO 2　会議室で比べる')}
-<div class="h" style="left:56px;top:96px;font-size:76px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)">ガラスと<span style="color:#ff9aa0">動く壁</span>を、<br>並べて比べる。</div>
-{body(("ガラスを向かい合わせで","会議室1・2 は STEERA と MW-SR を向かい合わせで比べられます。会議室の中の PIVO も動かせます。"),("動く壁","待合会議室のからくりパネル(MW-110)とオープンシャットウォール、通路の3連引き戸 LW-60H。開けて閉めて、部屋が変わるのを見る。"),"会議室の壁とドアを、どのガラスに。固定か、動かすか",'#9fb2ff')}
+{tag('#5b7bff','NAGOYA 3/4','KOMAZOO 2　会議室で比べる')}
+<div class="h" style="left:56px;top:96px;font-size:76px;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)">ガラスと<span style="color:#fff;text-decoration:underline;text-decoration-color:#5b7bff;text-decoration-thickness:5px;text-underline-offset:7px">動く壁</span>を、<br>並べて比べる。</div>
+{body(("ガラスを向かい合わせで","会議室1・2 は STEERA と MW-SR を向かい合わせで比べられます。会議室の中の PIVO も動かせます。"),("動く壁","待合会議室のからくりパネル(MW-110)とオープンシャットウォール、通路の3連引き戸 LW-60H。開けて閉めて、部屋が変わるのを見る。"),"会議室の壁とドアを、どのガラスに。固定か、動かすか",'#5b7bff')}
 {ins('i-018','待合会議室 からくりパネル','i-019','通路 3連引き戸 LW-60H')}
 <div class="cap">KOMAZOO 会議室1・2</div><div class="pg">10</div>
 '''))
@@ -192,9 +192,9 @@ S.append(slide(10,f'''
 S.append(slide(11,f'''
 <img class="bg" src="img/i-020.jpg">
 <div class="scrim-b"></div><div class="scrim-t" style="height:260px"></div>
-{tag('#9fb2ff','NAGOYA 4/4','KOMAZOO 3　進化の途中を見る')}
-<div class="h" style="left:1370px;top:300px;width:300px;font-size:50px;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.65)">製品も、<br>いまも<br><span style="color:#ffb3b8">進化の</span><br><span style="color:#ffb3b8">途中。</span></div>
-{body(("レガシーウォール","製品の系統樹を描いた壁。小松ウオールの、まだ知られていない製品の幅が見えます。"),("ブース Agora の標準とアレンジ","標準品とアレンジ品が並んでいます。「ここをこう変えたい」が、その場で話せます。"),"標準でいくか、アレンジするか",'#9fb2ff','<div style="margin-top:12px;font:500 17px/1.7 \'NJP\'"><b>一緒に新たな発見を。</b>展示スペースでは、サンプルやモックアップを見て、触って確かめられます。</div>')}
+{tag('#5b7bff','NAGOYA 4/4','KOMAZOO 3　進化の途中を見る')}
+<div class="h" style="left:1370px;top:300px;width:300px;font-size:50px;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.65)">製品も、<br>いまも<br><span style="color:#fff;text-decoration:underline;text-decoration-color:#5b7bff;text-decoration-thickness:4px;text-underline-offset:6px">進化の</span><br><span style="color:#fff;text-decoration:underline;text-decoration-color:#5b7bff;text-decoration-thickness:4px;text-underline-offset:6px">途中。</span></div>
+{body(("レガシーウォール","製品の系統樹を描いた壁。小松ウオールの、まだ知られていない製品の幅が見えます。"),("ブース Agora の標準とアレンジ","標準品とアレンジ品が並んでいます。「ここをこう変えたい」が、その場で話せます。"),"標準でいくか、アレンジするか",'#5b7bff','<div style="margin-top:12px;font:500 17px/1.7 \'NJP\'"><b>一緒に新たな発見を。</b>展示スペースでは、サンプルやモックアップを見て、触って確かめられます。</div>')}
 {ins('i-021','ブース Agora','i-022','マット塗装の個室')}
 <div class="cap" style="right:104px">KOMAZOO レガシーウォール(製品の系統樹)　設計：建築家・小堀哲夫氏</div><div class="pg">11</div>
 '''))
