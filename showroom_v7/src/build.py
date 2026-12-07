@@ -6,8 +6,7 @@ body{background:#777}
 .slide{position:relative;width:1684px;height:1191px;overflow:hidden;margin:0 auto 20px;font-family:"NJP",sans-serif;color:#fff;background:#fff}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .abs{position:absolute}
-.scrim-b{position:absolute;left:0;right:0;bottom:0;height:430px;background:linear-gradient(to top,rgba(8,10,14,.82) 0%,rgba(8,10,14,.62) 45%,rgba(8,10,14,0) 100%)}
-.scrim-t{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(to bottom,rgba(8,10,14,.72) 0%,rgba(8,10,14,.4) 55%,rgba(8,10,14,0) 100%)}
+.sh{filter:brightness(.36) saturate(1.05)}
 .tag{position:absolute;left:56px;top:44px;font:700 19px "OUT";letter-spacing:.18em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .tag b{display:inline-block;width:34px;height:4px;vertical-align:middle;margin-right:14px}
 .tag span{font-family:"NJP";letter-spacing:.08em;font-weight:700;margin-left:12px;font-size:20px}
@@ -22,7 +21,7 @@ body{background:#777}
 .gain i{font:700 15px "NJP";font-style:normal;letter-spacing:.12em;margin-right:16px;padding-bottom:2px;border-bottom:3px solid var(--acc)}
 .ins{position:absolute;bottom:92px;width:318px;height:212px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.45)}
 .ins img{width:100%;height:100%;object-fit:cover;display:block}
-.ins:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0))}
+.ins .sh{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to top,#000 0,transparent 70px);mask-image:linear-gradient(to top,#000 0,transparent 70px)}
 .ins span{position:absolute;left:12px;bottom:9px;z-index:2;font:600 15px/1.3 "NJP";text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .i1{left:1002px}.i2{left:1338px}
 .h{position:absolute;font-family:"NJP";font-weight:900}
@@ -39,8 +38,20 @@ def body(c1,c2,gain,acc,extra=''):
 <div class="col"><h3>{c2[0]}</h3><p>{c2[1]}</p></div></div>
 <div class="gain"><i>設計で決まること</i>{gain}</div>{extra}</div>'''
 def ins(a,ca,b,cb):
-    return f'<div class="ins i1"><img src="img/{a}.jpg"><span>{ca}</span></div><div class="ins i2"><img src="img/{b}.jpg"><span>{cb}</span></div>'
+    return f'<div class="ins i1"><img src="img/{a}.jpg"><img class="sh" src="img/{a}.jpg"><span>{ca}</span></div><div class="ins i2"><img src="img/{b}.jpg"><img class="sh" src="img/{b}.jpg"><span>{cb}</span></div>'
+import re as _re
+def _shade(inner):
+    m=_re.search(r'<img class="bg" src="([^"]+)"(?: style="([^"]*)")?>',inner)
+    if not m: return inner
+    src,st=m.group(1),(m.group(2) or '')
+    def r(mo):
+        kind=mo.group(1); h=mo.group(2) or ('430' if kind=='b' else '330')
+        d='to top' if kind=='b' else 'to bottom'
+        mk=f'linear-gradient({d},#000 0,rgba(0,0,0,.8) {int(int(h)*.45)}px,transparent {h}px)'
+        return f'<img class="bg sh" src="{src}" style="{st};-webkit-mask-image:{mk};mask-image:{mk}">'
+    return _re.sub(r'<div class="scrim-(b|t)"(?: style="height:(\d+)px")?></div>',r,inner)
 def slide(i,inner,style=''):
+    inner=_shade(inner)
     return f'<section class="slide" id="s{i}" style="{style}">{inner}</section>'
 
 S=[]
@@ -48,8 +59,7 @@ S=[]
 S.append(slide(1,f'''
 <img class="abs" src="img/i-007.jpg" style="left:0;top:0;width:842px;height:1191px;object-fit:cover;object-position:23% 50%">
 <img class="abs" src="img/i-014.jpg" style="left:842px;top:0;width:842px;height:1191px;object-fit:cover;object-position:47% 50%">
-<div class="scrim-t" style="height:560px"></div>
-<div class="scrim-b" style="height:470px"></div>
+{''.join(f'<img class="abs sh" src="img/{a}.jpg" style="left:{x}px;top:0;width:842px;height:1191px;object-fit:cover;object-position:{p};-webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.7) 250px,transparent 560px,transparent 720px,rgba(0,0,0,.8) 1191px);mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.7) 250px,transparent 560px,transparent 720px,rgba(0,0,0,.8) 1191px)">' for a,x,p in [('i-007',0,'23% 50%'),('i-014',842,'47% 50%')])}
 <div class="abs" style="left:841px;top:0;width:2px;height:1191px;background:rgba(255,255,255,.7)"></div>
 <div class="tag" style="left:56px"><b style="background:{RED}"></b>OSAKA<span>大阪　19F 会議室 Show</span></div>
 <div class="tag" style="left:898px"><b style="background:#5b7bff"></b>NAGOYA<span>名古屋　KOMAZOO 会議室3</span></div>
@@ -65,8 +75,8 @@ S.append(slide(1,f'''
 # ---------- 2 profile ----------
 S.append(slide(2,f'''
 <img class="bg" src="img/i-002.jpg" style="object-position:50% 35%">
-<div class="abs" style="left:0;top:0;right:0;height:520px;background:linear-gradient(to bottom,rgba(10,30,70,.45),rgba(10,30,70,0))"></div>
-<div class="abs" style="left:0;top:560px;width:1100px;height:631px;background:linear-gradient(to right,rgba(8,24,60,.78) 0%,rgba(8,24,60,.55) 60%,rgba(8,24,60,0) 100%)"></div>
+<img class="bg sh" src="img/i-002.jpg" style="object-position:50% 35%;filter:brightness(.55);-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 520px);mask-image:linear-gradient(to bottom,#000 0,transparent 520px)">
+<img class="bg sh" src="img/i-002.jpg" style="object-position:50% 35%;filter:brightness(.4);-webkit-mask-image:linear-gradient(to right,#000 0,rgba(0,0,0,.7) 600px,transparent 1100px),linear-gradient(to bottom,transparent 520px,#000 700px);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0,rgba(0,0,0,.7) 600px,transparent 1100px),linear-gradient(to bottom,transparent 520px,#000 700px);mask-composite:intersect">
 <div class="tag"><b style="background:#ffe08a"></b>PROFILE<span>担当の自己紹介</span></div>
 <div class="h" style="left:56px;top:120px;font-size:96px;line-height:1.2;text-shadow:0 2px 16px rgba(10,30,70,.55)">はじめまして。<br>奈良支店の<em style="color:#ffe08a">平野</em>です。</div>
 <div class="abs" style="left:60px;top:402px;width:780px;font:500 25px/1.8 'NJP';text-shadow:0 1px 10px rgba(10,30,70,.7)">設計事務所を回って、間仕切やトイレブースのご提案をしています。図面が固まる前の、まだふわっとした段階から声をかけてもらえるとうれしいです。</div>
@@ -87,12 +97,12 @@ S.append(slide(3,f'''
 <div class="abs" style="left:56px;top:40px;font:500 17px 'OUT';letter-spacing:.2em;color:#666">2 SHOWROOMS</div>
 <div class="abs" style="left:56px;top:68px;color:#111;font:900 50px/1.2 'NJP'">同じ小松ウオールでも、<span style="color:{RED}">見せ方</span>がちがう。</div>
 <div class="abs" style="left:56px;top:180px;width:790px;height:520px;overflow:hidden"><img src="img/i-006.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%">
- <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)"></div>
+ <img class="sh" src="img/i-006.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 45%,transparent 62%,rgba(0,0,0,.9) 100%);mask-image:linear-gradient(to bottom,#000 0,transparent 45%,transparent 62%,rgba(0,0,0,.9) 100%)">
  <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #d7262e;padding-bottom:3px">大阪ショールーム</span>　本町 18F・19F</div>
  <div class="h" style="left:30px;top:74px;font:900 78px/1.0 'OUT';text-shadow:0 2px 12px rgba(0,0,0,.5)">SHOW ROOM?<br>SHOW WORK!</div>
  <div class="abs" style="left:30px;bottom:28px;font:500 20px/1.7 'NJP';text-shadow:0 1px 6px rgba(0,0,0,.8)">製品は、使ってなんぼ。社員が毎日働き、間仕切を使い倒している現場です。</div></div>
 <div class="abs" style="left:838px;top:180px;width:790px;height:520px;overflow:hidden"><img src="img/i-021.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%">
- <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)"></div>
+ <img class="sh" src="img/i-021.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 45%,transparent 62%,rgba(0,0,0,.9) 100%);mask-image:linear-gradient(to bottom,#000 0,transparent 45%,transparent 62%,rgba(0,0,0,.9) 100%)">
  <div class="abs" style="left:30px;top:24px;font:700 17px 'NJP';letter-spacing:.06em;text-shadow:0 1px 5px rgba(0,0,0,.7)"><span style="border-bottom:3px solid #5b7bff;padding-bottom:3px">名古屋ショールーム</span>　名古屋駅 ミッドランドスクエア 15F</div>
  <div class="h" style="left:30px;top:74px;font:900 90px/1.0 'OUT';text-shadow:0 2px 12px rgba(0,0,0,.5)">KOMAZOO</div>
  <div class="abs" style="left:30px;bottom:28px;font:500 20px/1.7 'NJP';text-shadow:0 1px 6px rgba(0,0,0,.8)">動物は、動き出すことで始まる。2025年に加わった新エリアで、社員が自分に合う居場所を探して働いています。</div></div>
