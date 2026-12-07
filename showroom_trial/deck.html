@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888}
+.slide{position:relative;width:1684px;height:1191px;overflow:hidden;margin:0 auto 20px;font-family:"NJP",sans-serif;color:#111}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg{position:absolute;right:36px;bottom:26px;font:600 20px "OUT";color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* ---------- Nagoya: text lying on the floor ---------- */
+#n .scene{position:absolute;left:0;top:0;width:100%;height:100%;perspective:1100px;perspective-origin:62% 30%}
+#n .floor{position:absolute;left:735px;top:745px;width:620px;transform-origin:0 0;transform:rotateX(52deg) rotateZ(-3deg);mix-blend-mode:multiply}
+#n .floor h1{font:700 128px/0.95 "OUT";color:#2f4bb3;letter-spacing:-.01em;margin:0 0 8px}
+#n .floor h2{font:900 44px/1.3 "NJP";color:#1b1f2a}
+#n .floor h2 em{font-style:normal;color:#d7262e}
+#n .floor p{font:500 21px/1.65 "NJP";color:#1b1f2a;margin-top:10px;white-space:nowrap}
+#n .top{position:absolute;left:52px;bottom:40px;color:#1b1f2a;font:700 22px "NJP";letter-spacing:.06em;mix-blend-mode:multiply}
+#n .top small{display:block;font:600 15px "OUT";letter-spacing:.2em;color:#2f4bb3;margin-bottom:4px}
+#n .pg{color:#1b1f2a;text-shadow:none}
+/* ---------- Osaka: text printed on the panel / ceiling ---------- */
+#o .top{position:absolute;left:330px;top:150px;width:600px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#o .top p{font:500 24px/1.8 "NJP";white-space:nowrap}
+#o .panel{position:absolute;left:1218px;top:676px;width:420px;transform-origin:0 0;transform:skewY(-0.4deg);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#o .panel h1{font:900 56px/1.02 "OUT";letter-spacing:-.01em;white-space:nowrap}
+#o .panel h2{font:900 30px/1.3 "NJP";margin-top:12px}
+#o .panel h2 em{font-style:normal;color:#ffd0d3}
+#o .tabs{position:absolute;left:62px;bottom:46px;display:flex;gap:46px;color:#fff;font:700 24px "NJP";text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#o .tabs i{display:block;font:600 16px "OUT";font-style:normal;color:#ffb3b8;margin-bottom:4px}
+</style></head><body>
+
+<section class="slide" id="n">
+  <img class="bg" src="nagoya.jpg" style="object-position:60% 50%">
+  <div class="top"><small>NAGOYA SHOWROOM / MIDLAND SQUARE 15F</small>名古屋ショールーム　2025年オープン</div>
+  <div class="scene"><div class="floor">
+    <h1>KOMAZOO</h1>
+    <h2>動物は、<br><em>動き出す</em>ことで始まる。</h2>
+    <p>自由なオフィスで、自分に合う場所を探し、<br>見つけ出す。社員が働くその中で、<br>製品も進化していく。</p>
+  </div></div>
+  <div class="pg">08</div>
+</section>
+
+<section class="slide" id="o">
+  <img class="bg" src="osaka.jpg" style="object-position:50% 50%">
+  <div class="top"><p>立っている間仕切を並べた部屋ではありません。<br>社員がここで毎日働き、間仕切を使い倒しています。<br>使われている姿は、新しい案のヒントになります。</p></div>
+  <div class="panel"><h1>SHOW ROOM?<br>SHOW WORK!</h1><h2>製品は、<em>使ってなんぼ。</em></h2></div>
+  <div class="tabs"><div><i>P5</i>19F 働く現場を見る</div><div><i>P6</i>19F 会議室で聞き比べる</div><div><i>P7</i>18F 触って、動かす</div></div>
+  <div class="pg">04</div>
+</section>
+</body></html>
